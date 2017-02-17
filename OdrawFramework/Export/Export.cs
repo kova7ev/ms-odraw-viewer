@@ -26,15 +26,7 @@ namespace OdrawFramework.Export
             {
                 if (segment.Type == PathType.MoveTo)
                 {
-                    if (segment.Segments != 0)
-                    {
-                        //TODO:
-                        //Must be zero, see specification MS-ODRAW
-                    }
-                    else
-                    {
-                        DrawMoveTo();
-                    }
+                    DrawMoveTo();
                 }
                 else if (segment.Type == PathType.LineTo)
                 {
@@ -59,16 +51,8 @@ namespace OdrawFramework.Export
                 }
                 else if (segment.Type == PathType.Close)
                 {
-                    if (segment.Segments != 1)
-                    {
-                        //TODO:
-                        //Must be zero, see specification MS-ODRAW
-                    }
-                    else
-                    {
-                        DrawClose(vertices[0], vertices[vertices.Count-1]);
-                        currentVertex++;
-                    }
+                    DrawClose(vertices[0], vertices[vertices.Count - 1]);
+                    currentVertex++;
                 }
                 else if (segment.Type == PathType.End)
                 {

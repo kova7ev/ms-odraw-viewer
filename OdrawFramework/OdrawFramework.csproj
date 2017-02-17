@@ -43,7 +43,6 @@
   <ItemGroup>
     <Compile Include="DrawingContainer.cs" />
     <Compile Include="Exception\ParserException.cs" />
-    <Compile Include="Export\BitmapExport.cs" />
     <Compile Include="Export\Export.cs" />
     <Compile Include="Export\ExportType.cs" />
     <Compile Include="Export\IExport.cs" />

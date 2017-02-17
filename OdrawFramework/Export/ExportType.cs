@@ -2,7 +2,6 @@
 {
     public enum ExportType
     {
-        Png,
-        Bmp
+        Png
     }
 }

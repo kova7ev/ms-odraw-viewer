@@ -9,8 +9,8 @@ namespace OdrawFramework.Parser
 {
     public class OdrawParser
     {
-        private DrawingContainer _container;
-        private string _path;
+        private readonly DrawingContainer _container;
+        private readonly string _path;
 
         public OdrawParser(string path)
         {
@@ -18,46 +18,25 @@ namespace OdrawFramework.Parser
             _path = path;
         }
 
+        #region Parser
+
         public DrawingContainer Parse()
         {
+            ValidateIfFileExistst();
+
             using (var fs = File.Open(_path, FileMode.Open))
             {
                 var reader = new BinaryReader(fs);
 
-                if (reader.BaseStream.Length == 0)
-                {
-                    throw new ParserException("Invalid ms-odraw format. The file can not be empty.");
-                }
-
+                ValidateIfFileNotEmpty(reader);
                 _container.VerticesOpid = ParseOpid(reader.ReadInt16());
-
-                if (_container.VerticesOpid.FValue != 0x0145)
-                {
-                    throw new ParserException("Invalid ms-odraw format. Vertices header not found.");
-                }
-
+                ValidateVerticesHeader();
                 _container.VerticesDataSize = reader.ReadInt32();
-
-                //If opid.fComplex equals 0x0, VerticesDataSize MUST be 0x00000000
-                if (!_container.VerticesOpid.FComplex && _container.VerticesDataSize > 0)
-                {
-                    throw new ParserException("Invalid ms-odraw format. Incorrect number of vertices.");
-                }
-
+                ValidateVerticesCount();
                 _container.SegmentsOpid = ParseOpid(reader.ReadInt16());
-
-                if (_container.SegmentsOpid.FValue != 0x0146)
-                {
-                    throw new ParserException("Invalid ms-odraw format. Segments header not found.");
-                }
-
+                ValidateSegmentsHeader();
                 _container.SegmentsDataSize = reader.ReadInt32();
-
-                //If opid.fComplex equals 0x0, SegmentsDataSize MUST be 0x00000000
-                if (!_container.SegmentsOpid.FComplex && _container.SegmentsDataSize > 0)
-                {
-                    throw new ParserException("Invalid ms-odraw format. Incorrect number of segments.");
-                }
+                ValidateSegmentsCount();
 
                 _container.Vertices = ParseVertices(reader);
                 _container.Segments = ParseSegments(reader);
@@ -132,11 +111,12 @@ namespace OdrawFramework.Parser
             for (var i = 0; i < numberSegments; i++)
             {
                 var term = reader.ReadInt16();
-                var type = term >> 13;
 
-                if (!Enum.IsDefined(typeof(PathType), type))
+                var typeValue = term >> 13;
+
+                if (!Enum.IsDefined(typeof(PathType), typeValue))
                 {
-                    throw new ParserException($"Invalid ms-odraw format. The path type with code 0x{type:X2} is not recognized.");
+                    throw new ParserException($"Invalid ms-odraw format. The path type with code 0x{typeValue:X2} is not recognized.");
                 }
 
                 var segment = new PathInfo()
@@ -145,10 +125,83 @@ namespace OdrawFramework.Parser
                     Segments = (short)(term & 0x1fff)
                 };
 
+                ValidateSegment(segment);
                 segments.Add(segment);
             }
 
             return segments;
         }
+
+        #endregion
+
+        #region Validation
+
+        private void ValidateSegment(PathInfo segment)
+        {
+            var message =
+                $"Invalid ms-odraw format. Invalid number of segment for path type {Enum.GetName(segment.Type.GetType(), segment.Type)}.";
+
+            if (segment.Type == PathType.MoveTo && segment.Segments != 0)
+            {
+                throw new ParserException(message);
+            }
+
+            if (segment.Type == PathType.Close && segment.Segments != 1)
+            {
+                throw new ParserException(message);
+            }
+        }
+
+        private void ValidateSegmentsCount()
+        {
+            //If opid.fComplex equals 0x0, SegmentsDataSize MUST be 0x00000000
+            if (!_container.SegmentsOpid.FComplex && _container.SegmentsDataSize > 0)
+            {
+                throw new ParserException("Invalid ms-odraw format. Incorrect number of segments.");
+            }
+        }
+
+        private void ValidateSegmentsHeader()
+        {
+            if (_container.SegmentsOpid.FValue != 0x0146)
+            {
+                throw new ParserException("Invalid ms-odraw format. Segments header not found.");
+            }
+        }
+
+        private void ValidateVerticesCount()
+        {
+            //If opid.fComplex equals 0x0, VerticesDataSize MUST be 0x00000000
+            if (!_container.VerticesOpid.FComplex && _container.VerticesDataSize > 0)
+            {
+                throw new ParserException("Invalid ms-odraw format. Incorrect number of vertices.");
+            }
+        }
+
+        private void ValidateVerticesHeader()
+        {
+            if (_container.VerticesOpid.FValue != 0x0145)
+            {
+                throw new ParserException("Invalid ms-odraw format. Vertices header not found.");
+            }
+        }
+
+        private static void ValidateIfFileNotEmpty(BinaryReader reader)
+        {
+            if (reader.BaseStream.Length == 0)
+            {
+                throw new ParserException("Invalid ms-odraw format. The file can not be empty.");
+            }
+        }
+
+        private void ValidateIfFileExistst()
+        {
+            if (!File.Exists(_path))
+            {
+                throw new ParserException("Invalid ms-odraw format. File not found");
+            }
+        }
+
+        #endregion
     }
 }
