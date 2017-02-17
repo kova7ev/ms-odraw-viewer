@@ -58,7 +58,6 @@ namespace OdrawFramework.Parser
         private List<PointF> ParseVertices(BinaryReader reader)
         {
             var vertices = new List<PointF>();
-
             var numberVertices = reader.ReadInt16();
             var maxNumberVertices = reader.ReadInt16();
             var vertexSize = reader.ReadInt16();
@@ -67,7 +66,6 @@ namespace OdrawFramework.Parser
             {
                 throw new ParserException("Invalid ms-odraw format. The number of vertices exceeds the limit.");
             }
-
             if (vertexSize != 8)
             {
                 throw new ParserException("Invalid ms-odraw format. The size of vertex structure must be equals 8 byte.");
@@ -77,14 +75,7 @@ namespace OdrawFramework.Parser
             {
                 var x = reader.ReadInt32();
                 var y = reader.ReadInt32();
-
-                var vertex = new PointF()
-                {
-                    X = x,
-                    Y = y
-                };
-
-                vertices.Add(vertex);
+                vertices.Add(new PointF(x, y));
             }
 
             return vertices;
@@ -101,7 +92,6 @@ namespace OdrawFramework.Parser
             {
                 throw new ParserException("Invalid ms-odraw format. The number of segments exceeds the limit.");
             }
-
             if (segmentSize != 2)
             {
                 throw new ParserException("Invalid ms-odraw format. The size of segment structure must be equals 2 byte.");

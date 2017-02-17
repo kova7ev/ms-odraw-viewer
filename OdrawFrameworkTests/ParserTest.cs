@@ -15,7 +15,7 @@ namespace OdrawFrameworkTests
         {
             try
             {
-                var container = DrawingContainer.Parse("../../data/properties.bin.valid");
+                var container = DrawingContainer.Parse("../../data/properties.bin");
                 Assert.AreEqual(container.VerticesOpid.FValue, 0x0145);
                 Assert.AreEqual(container.VerticesOpid.FBid, false);
                 Assert.AreEqual(container.VerticesOpid.FComplex, true);
@@ -31,7 +31,7 @@ namespace OdrawFrameworkTests
         {
             try
             {
-                var container = DrawingContainer.Parse("../../data/properties.bin.valid");
+                var container = DrawingContainer.Parse("../../data/properties.bin");
                 Assert.AreEqual(container.VerticesDataSize, 718);
             }
             catch (ParserException ex)
