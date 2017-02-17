@@ -109,7 +109,7 @@ namespace OdrawFramework.Parser
 
             for (var i = 0; i < numberSegments; i++)
             {
-                var term = (ushort)reader.ReadInt16();
+                var term = reader.ReadUInt16();
                 var typeValue = term >> 13;
 
                 if (!Enum.IsDefined(typeof(PathType), typeValue))
