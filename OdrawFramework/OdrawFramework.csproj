@@ -46,7 +46,6 @@
     <Compile Include="Export\Export.cs" />
     <Compile Include="Export\ExportType.cs" />
     <Compile Include="Export\IExport.cs" />
-    <Compile Include="Export\OdrawExport.cs" />
     <Compile Include="Export\PngExport.cs" />
     <Compile Include="Parser\OdrawParser.cs" />
     <Compile Include="Model\Opid.cs" />
