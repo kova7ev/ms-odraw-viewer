@@ -2,6 +2,7 @@
 using System.IO;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using OdrawFramework;
+using OdrawFramework.Model;
 
 namespace OdrawFrameworkTests
 {

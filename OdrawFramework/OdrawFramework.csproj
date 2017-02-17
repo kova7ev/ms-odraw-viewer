@@ -32,6 +32,7 @@
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -40,13 +41,21 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="HexReader.cs" />
-    <Compile Include="Opid.cs" />
-    <Compile Include="PathInfo.cs" />
-    <Compile Include="PathType.cs" />
-    <Compile Include="Point.cs" />
+    <Compile Include="DrawingContainer.cs" />
+    <Compile Include="Exception\ParserException.cs" />
+    <Compile Include="Export\BitmapExport.cs" />
+    <Compile Include="Export\Export.cs" />
+    <Compile Include="Export\ExportType.cs" />
+    <Compile Include="Export\IExport.cs" />
+    <Compile Include="Export\OdrawExport.cs" />
+    <Compile Include="Export\PngExport.cs" />
+    <Compile Include="Parser\OdrawParser.cs" />
+    <Compile Include="Model\Opid.cs" />
+    <Compile Include="Model\PathInfo.cs" />
+    <Compile Include="Model\PathType.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
