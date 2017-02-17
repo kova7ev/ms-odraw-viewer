@@ -93,7 +93,6 @@ namespace OdrawFramework.Parser
         private List<PathInfo> ParseSegments(BinaryReader reader)
         {
             var segments = new List<PathInfo>();
-
             var numberSegments = reader.ReadInt16();
             var maxNumberSegments = reader.ReadInt16();
             var segmentSize = reader.ReadInt16();
@@ -110,8 +109,7 @@ namespace OdrawFramework.Parser
 
             for (var i = 0; i < numberSegments; i++)
             {
-                var term = reader.ReadInt16();
-
+                var term = (ushort)reader.ReadInt16();
                 var typeValue = term >> 13;
 
                 if (!Enum.IsDefined(typeof(PathType), typeValue))
